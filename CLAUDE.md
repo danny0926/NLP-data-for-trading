@@ -36,6 +36,8 @@ Input Metrics:
 
 ## Delegation Protocol（委派規則）
 
+> 派工模型、effort、worker 數量以全域規則為準（`~/.claude/CLAUDE.md`「多 Agent 編排」）：Claude 路線簡單任務用 `haiku-5.5`、高難度用 `opus-5.5`（effort max），同時最多 3 個 subagent。下表 sonnet 角色未對應全域分層，尚待決定。
+
 ### Opus 直接做（不委派）
 - 少量檔案決策（<5 檔）、審閱 subagent 結果、git commit/push
 - 回答使用者問題、簡單 SQL 查詢（<3 行）
@@ -59,9 +61,9 @@ Input Metrics:
 | cdo | sonnet | 數據策略、資料品質 |
 | cqo | sonnet | 量化策略、反偏差審計 |
 | research-lead | sonnet | 研究執行、Research Brief |
-| backtest-engineer | sonnet | 回測、FF3、Alpha 分析 |
+| backtest-engineer | haiku | 回測、FF3、Alpha 分析 |
 | leakage-auditor | sonnet | 反偏差掃描、VETO |
-| devops | sonnet | 部署、環境、排程 |
+| devops | haiku | 部署、環境、排程 |
 
 - **Explore subagent**（輕量）：用於 codebase 搜尋，不需具名 agent
 - **deep-researcher 觸發條件**：Sonnet 無法勝任的複雜推理、需要跨大量檔案的架構決策、研究綜合判斷。成本高，謹慎使用。
